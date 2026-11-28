@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schwabing Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Cormorant+Garamond:wght@300;400&family=Red+Hat+Display:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet, typewritten, a well-kept bistro sheet
+   IDEA   a single printed menu card left on the table: number, serif heading, typed lines
+   PICTURE the menu itself, set on paper with wide margins
+   COLOUR  pale paper, soft black ink, one faint rule colour; night = charcoal paper, warm white ink
+   TYPE    Cinzel for section titles, Red Hat Display elsewhere, Noto Sans KR for Korean
+   LAYOUT  three columns: margin mark / dish / price; single column card up to 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceee7,#1b1c1a);--paper:light-dark(#f4f5f0,#232421);
+--ink:light-dark(#1c1c1a,#ecebe4);--soft:light-dark(#55574f,#a9aaa1);--rule:light-dark(#cfd1c8,#3a3b37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);letter-spacing:.05em;font:14px/1.7 "Red Hat Display","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.sheet{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(40px,8vw,88px) clamp(20px,7vw,72px) 80px}
+header{display:grid;grid-template-columns:var(--m) 1fr;margin-bottom:clamp(40px,7vw,72px)}
+:root{--m:clamp(52px,12vw,108px)}
+.mark{font:500 clamp(20px,4.2vw,26px)/1 "Red Hat Display","Noto Sans KR",sans-serif;letter-spacing:.32em;text-transform:uppercase;grid-column:2}
+.sub{grid-column:2;margin-top:10px;color:var(--soft);font-size:12px;letter-spacing:.06em}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);display:grid;grid-template-columns:var(--m) 1fr;padding:10px 0;margin-bottom:24px;border-bottom:1px solid var(--rule)}
+.tabs{grid-column:2;display:flex;gap:28px}
+.tabs button{appearance:none;background:none;border:0;padding:12px 0;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;color:var(--soft);cursor:pointer;text-decoration:none}
+.tabs button[aria-selected=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.tabs button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.hours{margin-left:auto;align-self:center;color:var(--soft);font-size:12px}
+section{display:grid;grid-template-columns:var(--m) minmax(0,1fr);margin-top:clamp(58px,9.6vw,91px)}
+.no,.ttl{font:400 clamp(34px,6.8vw,46px)/1.1 "Cinzel","Noto Serif KR",serif;letter-spacing:.02em}
+.ttl{margin:0;grid-column:1/-1;padding-left:var(--ti)}
+.rule{display:inline-block;width:.6em;height:1px;background:currentColor;vertical-align:middle;margin-right:.35em;transform:translateY(-.06em)}
+:root{--ti:36px}
+.no{white-space:nowrap}
+.note{grid-column:2;color:var(--soft);font-size:12px;margin:10px 0 0}
+.grp{grid-column:2;margin:30px 0 -6px;font:500 16px/1 "Red Hat Display","Noto Sans KR",sans-serif;letter-spacing:.04em;color:var(--soft)}
+.item{grid-column:1/-1;display:grid;grid-template-columns:var(--m) minmax(0,1fr) auto;column-gap:0;margin-top:26px}
+.tag{font-size:11px;letter-spacing:.06em;padding-top:6px;color:var(--soft)}
+.name{font-weight:500;font-size:1.2em;line-height:1.5;letter-spacing:.06em}
+.en{font:300 1.15em/1.3 "Cormorant Garamond",serif;letter-spacing:.015em;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ko{display:inline-block;margin-left:.6em;letter-spacing:.04em;color:var(--ink)}
+.price{padding-left:16px;padding-top:2px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.desc{grid-column:2/4;margin:6px 0 0;color:var(--soft);max-width:52ch}
+.opt{display:block;margin-top:2px}
+footer{margin-top:88px;display:grid;grid-template-columns:var(--m) 1fr;color:var(--soft);font-size:12px}
+footer p{grid-column:2;margin:0;border-top:1px solid var(--rule);padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ :root{--m:62px;--ti:28px}
+ .no,.ttl{font-size:31px}
+ body{font-size:13px;letter-spacing:.04em}
+ .ko{display:block;margin:2px 0 0}
+ .tabs{gap:22px}
+ .hours{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.panel{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main class="sheet">
+ <header>
+  <div class="mark">Schwabing</div>
+  <div class="sub">슈바빙 · Menu</div>
+ </header>
+ <nav aria-label="메뉴 구분">
+  <div class="tabs" role="tablist">
+   <button role="tab" id="t-lunch" aria-controls="lunch">LUNCH</button>
+   <button role="tab" id="t-dinner" aria-controls="dinner">DINNER</button>
+  </div>
+ </nav>
+ <div id="lunch" class="panel" role="tabpanel" aria-labelledby="t-lunch"></div>
+ <div id="dinner" class="panel" role="tabpanel" aria-labelledby="t-dinner" hidden></div>
+ <footer><p>가격 단위: 천 원</p></footer>
+</main>
+<script>
+{
+const PASTA_NOTE='*size up 면 추가 +2 · bread 빵 추가 +2';
+const ROSE='*로제 소스 변경 가능';
+const M={
+lunch:[
+ {t:'Lunch Set',note:'*메인메뉴 주문 시, 정식으로 주문이 가능합니다.',items:[
+  ['Lunch special A','','soup',3],
+  ['Lunch special B','','soup + salad',5],
+  ['Lunch special C','','soup + salad + ice cream',8]]},
+ {t:'Salad',items:[
+  ['Schwabing salad','슈바빙 샐러드','신선한 야채와 만다린 드레싱에 햄프씨드가 토핑된 샐러드',12],
+  ['Cajun chicken salad','케이준 치킨 샐러드','신선한 야채와 치킨 텐더, 허니 머스타드 드레싱을 곁들인 샐러드',17],
+  ['Caprese','카프레제','토마토와 모짜렐라 치즈, 바질 페스토가 어우러진 샐러드',19],
+  ['Steak salad','스테이크 샐러드','루꼴라에 발사믹과 상큼한 레몬드레싱, 안심, 갈릭 양송이의 샐러드',25]]},
+ {t:'Pizza',items:[
+  ['Margherita pizza','마르게리타 피자','모짜렐라 치즈와 바질이 올라가 상큼함을 더해주는 피자',18],
+  ['Gorgonzola pizza','고르곤졸라 피자','달콤한 꿀과 함께 먹는 고르곤졸라 치즈와 구운 마늘을 얹은 피자',19],
+  ['Rucola pizza','루꼴라 피자','고소한 루꼴라와 베이컨, 토마토의 신선함이 돋보이는 피자',20],
+  ['Steak pizza','스테이크 피자','치즈에 구운 안심 스테이크와 샐러드를 함께 즐길 수 있는 피자',25]]},
+ {t:'Signature Pasta',note:'*슈바빙 대표 인기 메뉴입니다.<br>'+PASTA_NOTE,items:[
+  ['Pesce pasta','빼쉐 파스타','얼큰한 맛과 시원한 국물이 일품인 해산물 파스타',16,'SPICY'],
+  ['Beef Brisket Noodle Soup','차돌양지 국물 파스타','차돌양지로 우려낸 토마토 베이스 국물 파스타',17,'SPICY'],
+  ['Bacon jalapeno pasta','베이컨 할라피뇨 파스타','다진 할라피뇨와 베이컨을 볶아 매콤하고 감칠맛의 파스타',16,'SPICY'],
+  ['Beef Brisket Rose pasta','차돌 로제 파스타','부드러운 로제 소스에 차돌박이를 듬뿍 올린 파스타',16],
+  ['Pane pasta','빠네 파스타','속을 파낸 빵 안에 고소한 크림을 곁들인 파스타',18],
+  ['Cheesy Rice Gratin','크림치즈 라이스 그라탕','진한 치즈 풍미와 크림 소스 조합의 담백한 라이스 그라탕',17],
+  ['Spicy Rice Cake Gratin','떡볶이 그라탕','크리미한 치즈가 듬뿍 올라간 떡볶이 그라탕',16]]},
+ {t:'Pasta',note:PASTA_NOTE,items:[
+  ['Shrimp oil pasta','새우 오일 파스타','신선한 새우에 올리브오일과 마늘로 맛을 낸 파스타',12],
+  ['Shrimp tomato pasta','새우 토마토 파스타','토마토 소스의 상큼함과 통통한 새우를 곁들인 파스타',13],
+  ['Carbonara pasta','까르보나라','베이컨과 계란 노른자로 고소한 풍미의 파스타|'+ROSE,14],
+  ['Spicy carbonara pasta','매운 까르보나라','까르보나라 매운 버전|'+ROSE,14],
+  ['Shrimp cream risotto','새우 크림 리조또','신선한 채소와 새우를 곁들인 리조또|'+ROSE,14]]},
+ {t:'Dessert',items:[
+  ['Vanilla ice cream','바닐라 아이스크림','',4.5]]}
+],
+dinner:[
+ {t:'Salad',items:[
+  ['Schwabing salad','슈바빙 샐러드','신선한 야채와 만다린 드레싱에 햄프씨드가 토핑된 샐러드',12],
+  ['Cajun chicken salad','케이준 치킨 샐러드','신선한 야채와 치킨 텐더, 허니 머스타드 드레싱을 곁들인 샐러드',17],
+  ['Caprese','카프레제','토마토와 모짜렐라 치즈, 바질 페스토가 어우러진 샐러드',19],
+  ['Steak salad','스테이크 샐러드','루꼴라에 발사믹과 상큼한 레몬드레싱, 안심, 갈릭 양송이의 샐러드',25]]},
+ {t:'Pizza',items:[
+  ['Margherita pizza','마르게리타 피자','모짜렐라 치즈와 바질이 올라가 상큼함을 더해주는 피자',18],
+  ['Gorgonzola pizza','고르곤졸라 피자','달콤한 꿀과 함께 먹는 고르곤졸라 치즈와 구운 마늘을 얹은 피자',19],
+  ['Rucola pizza','루꼴라 피자','고소한 루꼴라와 베이컨, 토마토의 신선함이 돋보이는 피자',20],
+  ['Steak pizza','스테이크 피자','치즈에 구운 안심 스테이크와 샐러드를 함께 즐길 수 있는 피자',25]]},
+ {t:'Steak',items:[
+  ['Sirloin steak','살치살 스테이크','미국산 180g',59],
+  ['Tenderloin steak','안심 스테이크','호주산 150g',59]]},
+ {t:'Risotto',items:[
+  ['Shrimp cream risotto','새우 크림 리조또','신선한 채소와 새우를 곁들인 리조또|'+ROSE,19],
+  ['Truffle mushroom risotto','트러플 버섯 리조또','양송이와 새송이 버섯을 볶아 트러플 오일을 첨가한 리조또',22],
+  ['Steak risotto','스테이크 리조또','풍성한 크림에 잘 구워진 스테이크를 얹은 리조또',25]]},
+ {t:'Gratin',items:[
+  ['Cheesy Rice Gratin','크림치즈 라이스 그라탕','진한 치즈 풍미와 크림 소스 조합의 담백한 라이스 그라탕',22],
+  ['Spicy Rice Cake Gratin','떡볶이 그라탕','크리미한 치즈가 듬뿍 올라간 떡볶이 그라탕',19]]},
+ {t:'Pasta',note:PASTA_NOTE,items:[
+  {g:'Tomato'},
+  ['Shrimp tomato pasta','새우 토마토 파스타','토마토 소스의 상큼함과 통통한 새우를 곁들인 파스타',17],
+  ['Pesce pasta','빼쉐 파스타','얼큰한 맛과 시원한 국물이 일품인 해산물 파스타',20,'SPICY'],
+  ['Beef Brisket Noodle Soup','차돌양지 국물 파스타','차돌양지로 우려낸 토마토 베이스 국물 파스타',22,'SPICY'],
+  {g:'Oil'},
+  ['Shrimp oil pasta','새우 오일 파스타','신선한 새우에 올리브오일과 마늘로 맛을 낸 파스타',18],
+  ['Shanghai pasta','상하이 파스타','해산물과 채소를 강한 불에 볶아 매콤한 중화풍 파스타',19,'SPICY'],
+  ['Bacon jalapeno pasta','베이컨 할라피뇨 파스타','다진 할라피뇨와 베이컨을 볶아 매콤하고 감칠맛의 파스타',21,'SPICY'],
+  {g:'Cream'},
+  ['Carbonara pasta','까르보나라','베이컨과 계란 노른자로 고소한 풍미의 파스타|'+ROSE,19],
+  ['Beef Brisket Rose Pasta','차돌 로제 파스타','부드러운 로제 소스에 차돌박이를 듬뿍 올린 파스타',21],
+  ['Pane pasta','빠네 파스타','속을 판 빵 안에 고소한 크림을 곁들인 파스타',22]]},
+ {t:'Side Dish',items:[
+  ['Grilled dried young pollack','노가리 구이','반건조 노가리를 석쇠에 구워 촉촉하고 고소한 안주',21],
+  ['Mixed cheese','믹스 치즈','에멘탈, 체다치즈, 브리치즈, 스모크치즈, 크림치즈와 비스킷',22],
+  ['Gambas','감바스','새우와 마늘을 활용한 스페인 요리',25],
+  ['Spicy stir-fried cartilage or chicken feet','오돌뼈 or 닭발','매콤달달 늑연골 볶음 요리와 닭발볶음 요리 중 택 1',25,'SPICY'],
+  ['Calamari','깔라마리','식감 좋은 오징어와 신선한 채소를 토마토 소스에 볶아낸 요리',30],
+  ['Schwabing platter','슈바빙 플래터','버팔로 치킨, 구운 소시지, 감자튀김을 한 번에 즐길 수 있는 요리',35],
+  ['Fish cake stew','어묵 전골','꽃게와 매콤한 고추로 육수를 낸 국물에 어묵, 홍합, 채소의 전골 요리',40],
+  ['Chopsteak','찹스테이크','신선한 야채와 육즙 가득한 소고기 요리',59],
+  ['Beef Tataki','살치살 타다끼','베이비 채소, 유자드레싱을 곁들여 소고기 육즙과 완벽한 조화',55]]}
+]};
+const won=n=>String(n);
+const sc=t=>{const l=t.toLowerCase().replace(/\b([a-z])\b/g,m=>m.toUpperCase());return l.charAt(0).toUpperCase()+l.slice(1)};
+const item=([en,ko,d,p,tag])=>{
+ const [desc,opt]=d.split('|');
+ return `<div class="item"><span class="tag">${tag||''}</span><span class="name"><span class="en">${sc(en)}</span>${ko?`<span class="ko">${ko}</span>`:''}</span><span class="price">${won(p)}</span>${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}</div>`;
+};
+for(const k in M){
+ document.getElementById(k).innerHTML=M[k].map((s,i)=>`<section><h2 class="ttl">${s.t}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${s.items.map(x=>x.g?`<h3 class="grp">${x.g}</h3>`:item(x)).join('')}</section>`).join('');
+}
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=k=>{
+ if(!M[k])k=new Date().getHours()>=17?'dinner':'lunch';
+ for(const b of tabs){const on=b.getAttribute('aria-controls')===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on}
+};
+for(const b of tabs){
+ b.addEventListener('click',()=>{const k=b.getAttribute('aria-controls');show(k);try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}});
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(tabs.indexOf(b)+1)%2];n.click();n.focus()}});
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
