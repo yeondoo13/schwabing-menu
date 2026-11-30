@@ -12,7 +12,7 @@
    IDEA   a single printed menu card left on the table: number, serif heading, typed lines
    PICTURE the menu itself, set on paper with wide margins
    COLOUR  pale paper, soft black ink, one faint rule colour; night = charcoal paper, warm white ink
-   TYPE    Sprat Condensed Bold caps for section titles (OFL, Ethan Nakache / Collletttivo), Red Hat Display elsewhere, Noto Sans KR for Korean
+   TYPE    Sprat Condensed Medium caps for section titles (OFL, Ethan Nakache / Collletttivo), Red Hat Display elsewhere, Noto Sans KR for Korean
    LAYOUT  three columns: margin mark / dish / price; single column card up to 760px */
 :root{color-scheme:light dark;
 --bg:light-dark(#eceee7,#1b1c1a);--paper:light-dark(#f4f5f0,#232421);
@@ -33,8 +33,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--paper);display:grid;grid-te
 .tabs button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .hours{margin-left:auto;align-self:center;color:var(--soft);font-size:12px}
 section{display:grid;grid-template-columns:var(--m) minmax(0,1fr);margin-top:clamp(58px,9.6vw,91px)}
-@font-face{font-family:"Sprat";src:url("fonts/Sprat-CondensedBold.woff2") format("woff2");font-weight:700;font-display:swap}
-.no,.ttl{font:700 clamp(32.3px,6.46vw,45.2px)/1 "Sprat","Noto Serif KR",serif;letter-spacing:.01em;text-transform:uppercase}
+@font-face{font-family:"Sprat";src:url("fonts/Sprat-CondensedMedium.woff2") format("woff2");font-weight:500;font-display:swap}
+.no,.ttl{font:500 clamp(32.3px,6.46vw,45.2px)/1 "Sprat","Noto Serif KR",serif;letter-spacing:.01em;text-transform:uppercase}
 .ttl{margin:0;grid-column:1/-1;padding-left:var(--ti)}
 .rule{display:inline-block;width:.6em;height:1px;background:currentColor;vertical-align:middle;margin-right:.35em;transform:translateY(-.06em)}
 :root{--ti:36px}
