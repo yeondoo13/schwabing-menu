@@ -36,6 +36,7 @@ section{display:grid;grid-template-columns:var(--m) minmax(0,1fr);margin-top:cla
 @font-face{font-family:"Sprat";src:url("fonts/Sprat-CondensedMedium.woff2") format("woff2");font-weight:500;font-display:swap}
 .no,.ttl{font:500 clamp(30.7px,6.14vw,42.9px)/1 "Sprat","Noto Serif KR",serif;letter-spacing:.01em;text-transform:uppercase}
 .ttl{margin:0;grid-column:1/-1;padding-left:var(--ti)}
+.ttl::before{content:"";display:inline-block;width:1.5px;height:.74em;background:currentColor;margin-right:.32em;vertical-align:baseline}
 .rule{display:inline-block;width:.6em;height:1px;background:currentColor;vertical-align:middle;margin-right:.35em;transform:translateY(-.06em)}
 :root{--ti:36px}
 .no{white-space:nowrap}
