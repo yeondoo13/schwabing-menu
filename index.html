@@ -28,7 +28,7 @@ header{display:grid;grid-template-columns:var(--m) 1fr;margin-bottom:clamp(40px,
 .sub{grid-column:2;margin-top:10px;color:var(--soft);font-size:12px;letter-spacing:.06em}
 nav{position:sticky;top:0;z-index:5;background:var(--paper);display:grid;grid-template-columns:var(--m) 1fr;padding:10px 0;margin-bottom:24px;border-bottom:1px solid var(--rule)}
 .tabs{grid-column:2;display:flex;gap:8px;margin-left:-18px}
-.tabs button{appearance:none;background:none;border:0;border-radius:2px;padding:12px 18px;min-height:48px;font:inherit;font-size:16px;font-weight:500;letter-spacing:.14em;color:var(--soft);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s}
+.tabs button{appearance:none;background:none;border:0;border-radius:2px;padding:12px 18px;min-height:48px;font:inherit;font-size:16px;font-weight:500;letter-spacing:.14em;color:var(--soft);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);background:light-dark(#e1e2d9,#3a3b36)}
 .tabs button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .hours{margin-left:auto;align-self:center;color:var(--soft);font-size:12px}
@@ -61,7 +61,8 @@ footer p{grid-column:2;margin:0;border-top:1px solid var(--rule);padding-top:16p
  .no,.ttl{font-size:29.2px}
  body{font-size:13px;letter-spacing:.04em}
  .ko{display:block;margin:2px 0 0}
- .tabs{gap:6px}
+ .tabs{gap:2px;margin-left:-12px}
+ .tabs button{padding:12px 12px;letter-spacing:.1em}
  .hours{display:none}
 }
 @media(prefers-reduced-motion:no-preference){.panel{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -77,10 +78,12 @@ footer p{grid-column:2;margin:0;border-top:1px solid var(--rule);padding-top:16p
   <div class="tabs" role="tablist">
    <button role="tab" id="t-lunch" aria-controls="lunch">LUNCH</button>
    <button role="tab" id="t-dinner" aria-controls="dinner">DINNER</button>
+   <button role="tab" id="t-drinks" aria-controls="drinks">DRINKS</button>
   </div>
  </nav>
  <div id="lunch" class="panel" role="tabpanel" aria-labelledby="t-lunch"></div>
  <div id="dinner" class="panel" role="tabpanel" aria-labelledby="t-dinner" hidden></div>
+ <div id="drinks" class="panel" role="tabpanel" aria-labelledby="t-drinks" hidden></div>
  <footer><p>가격 단위: 천 원</p></footer>
 </main>
 <script>
@@ -99,15 +102,15 @@ lunch:[
   ['Caprese','카프레제','토마토와 모짜렐라 치즈, 바질 페스토가 어우러진 샐러드',19],
   ['Steak salad','스테이크 샐러드','루꼴라에 발사믹과 상큼한 레몬드레싱, 안심, 갈릭 양송이의 샐러드',25]]},
  {t:'Pizza',items:[
-  ['Margherita pizza','마르게리타 피자','모짜렐라 치즈와 바질이 올라가 상큼함을 더해주는 피자',18],
-  ['Gorgonzola pizza','고르곤졸라 피자','달콤한 꿀과 함께 먹는 고르곤졸라 치즈와 구운 마늘을 얹은 피자',19],
-  ['Rucola pizza','루꼴라 피자','고소한 루꼴라와 베이컨, 토마토의 신선함이 돋보이는 피자',20],
-  ['Steak pizza','스테이크 피자','치즈에 구운 안심 스테이크와 샐러드를 함께 즐길 수 있는 피자',25]]},
+  ['Margherita pizza','마르게리타 피자','모짜렐라 치즈와 바질이 올라가 상큼함을 더해주는 피자',19],
+  ['Gorgonzola pizza','고르곤졸라 피자','달콤한 꿀과 함께 먹는 고르곤졸라 치즈와 구운 마늘을 얹은 피자',21],
+  ['Rucola pizza','루꼴라 피자','고소한 루꼴라와 베이컨, 토마토의 신선함이 돋보이는 피자',22],
+  ['Steak pizza','스테이크 피자','치즈에 구운 안심 스테이크와 샐러드를 함께 즐길 수 있는 피자',27]]},
  {t:'Signature Pasta',note:'*슈바빙 대표 인기 메뉴입니다.<br>'+PASTA_NOTE,items:[
   ['Pesce pasta','빼쉐 파스타','얼큰한 맛과 시원한 국물이 일품인 해산물 파스타',16,'SPICY'],
-  ['Beef Brisket Noodle Soup','차돌양지 국물 파스타','차돌양지로 우려낸 토마토 베이스 국물 파스타',17,'SPICY'],
-  ['Bacon jalapeno pasta','베이컨 할라피뇨 파스타','다진 할라피뇨와 베이컨을 볶아 매콤하고 감칠맛의 파스타',16,'SPICY'],
-  ['Beef Brisket Rose pasta','차돌 로제 파스타','부드러운 로제 소스에 차돌박이를 듬뿍 올린 파스타',16],
+  ['Beef Brisket Noodle Soup','차돌양지 국물 파스타','차돌양지로 우려낸 토마토 베이스 국물 파스타',16,'SPICY'],
+  ['Bacon jalapeno pasta','베이컨 할라피뇨 파스타','다진 할라피뇨와 베이컨을 볶아 매콤하고 감칠맛의 파스타',17,'SPICY'],
+  ['Beef Brisket Rose pasta','차돌 로제 파스타','부드러운 로제 소스에 차돌박이를 듬뿍 올린 파스타',17],
   ['Pane pasta','빠네 파스타','속을 파낸 빵 안에 고소한 크림을 곁들인 파스타',18],
   ['Cheesy Rice Gratin','크림치즈 라이스 그라탕','진한 치즈 풍미와 크림 소스 조합의 담백한 라이스 그라탕',17],
   ['Spicy Rice Cake Gratin','떡볶이 그라탕','크리미한 치즈가 듬뿍 올라간 떡볶이 그라탕',16]]},
@@ -120,6 +123,17 @@ lunch:[
  {t:'Dessert',items:[
   ['Vanilla ice cream','바닐라 아이스크림','',4.5]]}
 ],
+drinks:[
+ {t:'Drinks',items:[
+  ['Coke','콜라','',3.5],
+  ['Zero Coke','제로콜라','',3.5],
+  ['Sprite','스프라이트','',3.5],
+  ['Green Tea','녹차','',4],
+  ['Rooibos Orange Tea','루이보스 오렌지','',4],
+  ['Peppermint Tea','페퍼민트','',4],
+  ['Lemonade','레몬에이드','',6],
+  ['Grapefruit Ade','자몽에이드','',6]]}
+],
 dinner:[
  {t:'Salad',items:[
   ['Schwabing salad','슈바빙 샐러드','신선한 야채와 만다린 드레싱에 햄프씨드가 토핑된 샐러드',12],
@@ -127,10 +141,10 @@ dinner:[
   ['Caprese','카프레제','토마토와 모짜렐라 치즈, 바질 페스토가 어우러진 샐러드',19],
   ['Steak salad','스테이크 샐러드','루꼴라에 발사믹과 상큼한 레몬드레싱, 안심, 갈릭 양송이의 샐러드',25]]},
  {t:'Pizza',items:[
-  ['Margherita pizza','마르게리타 피자','모짜렐라 치즈와 바질이 올라가 상큼함을 더해주는 피자',18],
-  ['Gorgonzola pizza','고르곤졸라 피자','달콤한 꿀과 함께 먹는 고르곤졸라 치즈와 구운 마늘을 얹은 피자',19],
-  ['Rucola pizza','루꼴라 피자','고소한 루꼴라와 베이컨, 토마토의 신선함이 돋보이는 피자',20],
-  ['Steak pizza','스테이크 피자','치즈에 구운 안심 스테이크와 샐러드를 함께 즐길 수 있는 피자',25]]},
+  ['Margherita pizza','마르게리타 피자','모짜렐라 치즈와 바질이 올라가 상큼함을 더해주는 피자',19],
+  ['Gorgonzola pizza','고르곤졸라 피자','달콤한 꿀과 함께 먹는 고르곤졸라 치즈와 구운 마늘을 얹은 피자',21],
+  ['Rucola pizza','루꼴라 피자','고소한 루꼴라와 베이컨, 토마토의 신선함이 돋보이는 피자',22],
+  ['Steak pizza','스테이크 피자','치즈에 구운 안심 스테이크와 샐러드를 함께 즐길 수 있는 피자',27]]},
  {t:'Steak',items:[
   ['Sirloin steak','살치살 스테이크','미국산 180g',59],
   ['Tenderloin steak','안심 스테이크','호주산 150g',59]]},
@@ -181,7 +195,7 @@ const show=k=>{
 };
 for(const b of tabs){
  b.addEventListener('click',()=>{const k=b.getAttribute('aria-controls');show(k);try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}});
- b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(tabs.indexOf(b)+1)%2];n.click();n.focus()}});
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(tabs.indexOf(b)+(e.key==='ArrowLeft'?tabs.length-1:1))%tabs.length];n.click();n.focus()}});
 }
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
