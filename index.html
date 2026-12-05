@@ -132,7 +132,10 @@ drinks:[
   ['Rooibos Orange Tea','루이보스 오렌지','',4],
   ['Peppermint Tea','페퍼민트','',4],
   ['Lemonade','레몬에이드','',6],
-  ['Grapefruit Ade','자몽에이드','',6]]}
+  ['Grapefruit Ade','자몽에이드','',6]]},
+ {t:'House Wine',note:'*글라스 가격입니다.',items:[
+  ['^Lacheteau Vouvray','라셰또 부브레','화이트 · 루아르 · 슈냉 블랑',15],
+  ['^Ramsay Pinot Noir','램지 피노 누아','레드 · 캘리포니아 · 피노 누아',12]]}
 ],
 dinner:[
  {t:'Salad',items:[
@@ -180,7 +183,7 @@ dinner:[
   ['Beef Tataki','살치살 타다끼','베이비 채소, 유자드레싱을 곁들여 소고기 육즙과 완벽한 조화',55]]}
 ]};
 const won=n=>String(n);
-const sc=t=>{const l=t.toLowerCase().replace(/\b([a-z])\b/g,m=>m.toUpperCase());return l.charAt(0).toUpperCase()+l.slice(1)};
+const sc=t=>{if(t[0]=='^')return t.slice(1);const l=t.toLowerCase().replace(/\b([a-z])\b/g,m=>m.toUpperCase());return l.charAt(0).toUpperCase()+l.slice(1)};
 const item=([en,ko,d,p,tag])=>{
  const [desc,opt]=d.split('|');
  return `<div class="item"><span class="tag">${tag||''}</span><span class="name"><span class="en">${sc(en)}</span>${ko?`<span class="ko">${ko}</span>`:''}</span><span class="price">${won(p)}</span>${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}</div>`;
