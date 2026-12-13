@@ -26,12 +26,8 @@ html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 .sheet{max-width:720px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(40px,7vw,72px) clamp(20px,7vw,64px) 72px;position:relative}
 @media(min-width:721px){.sheet{margin:32px auto;min-height:auto;outline:1px solid var(--line);outline-offset:-14px;box-shadow:inset 0 0 0 18px var(--paper),inset 0 0 0 19px var(--line)}}
-header{text-align:center;margin-bottom:28px}
-.mark{font:700 clamp(30px,7.4vw,42px)/1 "Red Hat Display",sans-serif;text-transform:uppercase;color:var(--ink)}
-.sub{margin-top:14px;font:400 16px/1.4 "Noto Sans KR",sans-serif;color:var(--soft);letter-spacing:.08em}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;width:min(240px,70%)}
-.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--line)}
-.orn i{width:6px;height:6px;border:1px solid var(--accent);transform:rotate(45deg)}
+header{text-align:center;margin-bottom:36px}
+.mark{margin:0;font:700 clamp(30px,7.4vw,42px)/1 "Red Hat Display",sans-serif;text-transform:uppercase;color:var(--ink)}
 nav{position:sticky;top:0;z-index:5;background:var(--paper);margin:0 0 8px;border-bottom:1px solid var(--line)}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs button{appearance:none;background:none;border:0;position:relative;min-height:64px;padding:12px 2px 14px;font:500 17px/1.1 "Red Hat Display",sans-serif;letter-spacing:.08em;color:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:color .2s}
@@ -68,9 +64,7 @@ footer p+p{border:0;padding-top:8px}
 <body>
 <main class="sheet">
  <header>
-  <div class="mark">Schwabing</div>
-  <div class="sub">슈바빙 메뉴</div>
-  <div class="orn" aria-hidden="true"><i></i></div>
+  <h1 class="mark">Schwabing</h1>
  </header>
  <nav aria-label="메뉴 구분">
   <div class="tabs" role="tablist">
