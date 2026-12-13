@@ -37,10 +37,10 @@ nav{position:sticky;top:0;z-index:5;background:var(--paper);margin:0 0 8px;borde
 .tabs button[aria-selected=true]::after{transform:scaleX(1)}
 .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:4px}
 section{margin-top:clamp(52px,9vw,76px)}
-.ttl{margin:0;text-align:center;font:italic 700 clamp(25.9px,6.48vw,36px)/1.1 "Newsreader",serif;font-variation-settings:"opsz" 72;letter-spacing:0;color:var(--accent)}
-.note{margin:14px auto 0;text-align:center;color:var(--soft);font-size:16px;line-height:1.6}
-.grp{margin:40px 0 0;display:flex;align-items:center;gap:14px;font:italic 400 22px/1 "Newsreader",serif;color:var(--accent)}
-.item{margin-top:30px}
+.ttl{margin:0;text-align:left;font:italic 700 clamp(25.9px,6.48vw,36px)/1.1 "Newsreader",serif;font-variation-settings:"opsz" 72;letter-spacing:0;color:var(--accent)}
+.note{margin:14px 0 0 14px;text-align:left;color:var(--soft);font-size:16px;line-height:1.6}
+.grp{margin:40px 0 0;padding-left:14px;display:flex;align-items:center;gap:14px;font:italic 400 22px/1 "Newsreader",serif;color:var(--accent)}
+.item{margin-top:30px;padding-left:14px}
 .ttl+.item,.note+.item{margin-top:32px}
 .line{display:flex;align-items:baseline;gap:10px}
 .en{font:500 21.6px/1.25 "Newsreader",serif;font-variation-settings:"opsz" 72;color:var(--ink)}
