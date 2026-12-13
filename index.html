@@ -225,6 +225,7 @@ const item=([en,ko,d,p,tag,taste,v])=>{
  const t=tag?`<span class="tag">${tag==='SPICY'?'매운맛':tag}</span>`:'';
  return `<div class="item"><div class="line"><span class="en">${sc(en)}</span><span class="dots" aria-hidden="true"></span><span class="price">${won(p)}</span></div>${ko||t?`<div class="ko">${ko}${t}</div>`:''}${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}${taste?`<p class="taste">${taste}</p>`:''}${prof(v)}</div>`;
 };
+for(const s of M.wine)s.items.sort((x,y)=>x[3]-y[3]);
 for(const k in M){
  document.getElementById(k).innerHTML=M[k].map((s,i)=>`<section><h2 class="ttl">${s.t}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${s.items.map(x=>x.g?`<h3 class="grp">${x.g}</h3>`:item(x)).join('')}</section>`).join('');
 }
