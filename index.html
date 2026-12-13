@@ -6,85 +6,79 @@
 <title>Schwabing Menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Red+Hat+Display:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,700&family=Red+Hat+Display:wght@400;500;700&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
 <style>
-/* VOICE  quiet, typewritten, a well-kept bistro sheet
-   IDEA   a single printed menu card left on the table: number, serif heading, typed lines
-   PICTURE the menu itself, set on paper with wide margins
-   COLOUR  pale paper, soft black ink, one faint rule colour; night = charcoal paper, warm white ink
-   TYPE    Sprat Condensed Medium caps for section titles (OFL, Ethan Nakache / Collletttivo), Red Hat Display elsewhere, Noto Sans KR for Korean
-   LAYOUT  three columns: margin mark / dish / price; single column card up to 760px */
+/* VOICE  classic osteria card, calm and generous; easy for older guests to read
+   IDEA   a printed carte on ivory stock: centred titles, dotted leaders from dish and price
+   COLOUR  ivory paper, near-black ink, one deep wine accent; night = warm charcoal, ivory ink
+   TYPE    Newsreader Bold Italic (opsz 72) for section titles, as written (Title Case),
+           Newsreader for English dish names (OFL), Noto Serif KR for Korean dish names, Noto Sans KR 400 for other Korean (OFL),
+           Red Hat Display 700 caps for the SCHWABING mark (OFL), default tracking
+   ACCESS  body text ≥16px, Korean names 19px+, contrast ≥ 7:1 for text, tabs ≥ 56px tall */
+@font-face{font-family:"Sprat";src:url("fonts/Sprat-CondensedMedium.woff2") format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:light dark;
---bg:light-dark(#eceee7,#1b1c1a);--paper:light-dark(#f4f5f0,#232421);
---ink:light-dark(#1c1c1a,#ecebe4);--soft:light-dark(#55574f,#a9aaa1);--rule:light-dark(#cfd1c8,#3a3b37)}
+--bg:light-dark(#e9e4d8,#141311);--paper:light-dark(#fbf8f1,#1e1c19);
+--ink:light-dark(#1a1814,#f3efe6);--soft:light-dark(#3f3b33,#d2ccbf);
+--accent:light-dark(#6b1e24,#e2a9a0);--line:light-dark(#b9ae98,#5a544a);--dots:light-dark(#8f8676,#7d766a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);letter-spacing:.05em;font:14px/1.7 "Red Hat Display","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
-.sheet{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(28px,5.6vw,61.6px) clamp(20px,7vw,72px) 80px}
-header{display:grid;grid-template-columns:var(--m) 1fr;margin-bottom:clamp(40px,7vw,72px)}
-:root{--m:clamp(52px,12vw,108px)}
-.mark{font:500 clamp(24px,5.04vw,31.2px)/1 "Red Hat Display","Noto Sans KR",sans-serif;letter-spacing:.32em;text-transform:uppercase;grid-column:2}
-.sub{grid-column:2;margin-top:10px;color:var(--soft);font-size:12px;letter-spacing:.06em}
-nav{position:sticky;top:0;z-index:5;background:var(--paper);display:grid;grid-template-columns:var(--m) 1fr;padding:10px 0;margin-bottom:24px;border-bottom:1px solid var(--rule)}
-.tabs{grid-column:2;display:flex;gap:8px;margin-left:-18px}
-.tabs button{appearance:none;background:none;border:0;border-radius:2px;padding:12px 18px;min-height:48px;font:inherit;font-size:16px;font-weight:500;letter-spacing:.14em;color:var(--soft);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);background:light-dark(#e1e2d9,#3a3b36)}
-.tabs button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-.hours{margin-left:auto;align-self:center;color:var(--soft);font-size:12px}
-section{display:grid;grid-template-columns:var(--m) minmax(0,1fr);margin-top:clamp(58px,9.6vw,91px)}
-@font-face{font-family:"Sprat";src:url("fonts/Sprat-CondensedMedium.woff2") format("woff2");font-weight:500;font-display:swap}
-.no,.ttl{font:500 clamp(30.7px,6.14vw,42.9px)/1 "Sprat","Noto Serif KR",serif;letter-spacing:.01em;text-transform:uppercase}
-.ttl{margin:0;grid-column:1/-1;position:relative;padding-left:calc(var(--ti) + 1.5px + .32em)}
-.ttl::before{content:"";position:absolute;left:var(--ti);top:.2em;width:1.5px;height:.7em;background:currentColor}
-.rule{display:inline-block;width:.6em;height:1px;background:currentColor;vertical-align:middle;margin-right:.35em;transform:translateY(-.06em)}
-:root{--ti:36px}
-.no{white-space:nowrap}
-.note{grid-column:2;color:var(--soft);font-size:14px;margin:10px 0 0}
-.grp{grid-column:2;margin:30px 0 -6px;font:500 16px/1 "Red Hat Display","Noto Sans KR",sans-serif;letter-spacing:.04em;color:var(--soft)}
-.item{grid-column:1/-1;display:grid;grid-template-columns:var(--m) minmax(0,1fr) auto;column-gap:0;margin-top:26px}
-.ttl+.item{margin-top:34px}
-.ttl+.note{margin-top:13px}
-.ttl+.grp{margin-top:39px}
-.tag{font-size:11px;letter-spacing:.06em;padding-top:6px;color:var(--soft)}
-.name{font-weight:500;font-size:1.44em;line-height:1.5;letter-spacing:.06em}
-.en{font:400 1.12em/1.3 "Newsreader",serif;font-variation-settings:"opsz" 24;letter-spacing:0;text-decoration:none}
-.ko{display:inline-block;margin-left:.6em;letter-spacing:.04em;color:var(--ink);font-weight:400;font-size:1.15em;line-height:1.35}
-.price{padding-left:16px;padding-top:4px;font-size:1.2em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.desc{grid-column:2/4;margin:6px 0 0;color:var(--soft);max-width:52ch;font-size:1.4em}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.sheet{max-width:720px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(40px,7vw,72px) clamp(20px,7vw,64px) 72px;position:relative}
+@media(min-width:721px){.sheet{margin:32px auto;min-height:auto;outline:1px solid var(--line);outline-offset:-14px;box-shadow:inset 0 0 0 18px var(--paper),inset 0 0 0 19px var(--line)}}
+header{text-align:center;margin-bottom:36px}
+.mark{margin:0;font:700 clamp(30px,7.4vw,42px)/1 "Red Hat Display",sans-serif;text-transform:uppercase;color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);margin:0 0 8px;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{appearance:none;background:none;border:0;position:relative;min-height:64px;padding:12px 2px 14px;font:500 17px/1.1 "Red Hat Display",sans-serif;letter-spacing:.08em;color:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:color .2s}
+.tabs button small{font:400 14px/1 "Noto Sans KR",sans-serif;letter-spacing:0}
+.tabs button::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s ease}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:700}
+.tabs button[aria-selected=true]::after{transform:scaleX(1)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:4px}
+section{margin-top:clamp(52px,9vw,76px)}
+.ttl{margin:0;text-align:center;font:italic 700 clamp(28.8px,7.2vw,40px)/1.1 "Newsreader",serif;font-variation-settings:"opsz" 72;letter-spacing:0;color:var(--accent)}
+.ttl::after{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:16px auto 0}
+.note{margin:14px auto 0;text-align:center;color:var(--soft);font-size:16px;line-height:1.6}
+.grp{margin:40px 0 0;display:flex;align-items:center;gap:14px;font:italic 400 22px/1 "Newsreader",serif;color:var(--accent)}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.item{margin-top:30px}
+.ttl+.item,.note+.item{margin-top:32px}
+.line{display:flex;align-items:baseline;gap:10px}
+.en{font:500 21.6px/1.25 "Newsreader",serif;font-variation-settings:"opsz" 72;color:var(--ink)}
+.dots{flex:1 1 16px;min-width:16px}
+.price{font:500 20.7px/1 "Newsreader",serif;font-variation-settings:"opsz" 72;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:var(--ink)}
+.ko{margin-top:4px;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:20px;line-height:1.4;color:var(--ink)}
+.tag{display:inline-block;font-family:"Noto Sans KR",sans-serif;margin-left:8px;padding:1px 7px 2px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:14px;line-height:1.4;vertical-align:2px;white-space:nowrap}
+.desc{margin:6px 0 0;color:var(--soft);font-size:17px;line-height:1.65}
 .opt{display:block;margin-top:2px}
-footer{margin-top:88px;display:grid;grid-template-columns:var(--m) 1fr;color:var(--soft);font-size:12px}
-footer p{grid-column:2;margin:0;border-top:1px solid var(--rule);padding-top:16px}
+footer{margin-top:72px;text-align:center;color:var(--soft);font-size:16px}
+footer p{margin:0;padding-top:20px;border-top:1px solid var(--line)}
+footer p+p{border:0;padding-top:8px}
 [hidden]{display:none!important}
-@media(max-width:600px){
- :root{--m:62px;--ti:28px}
- .no,.ttl{font-size:29.2px}
- body{font-size:13px;letter-spacing:.04em}
- .ko{display:block;margin:2px 0 0}
- .tabs{gap:2px;margin-left:-12px}
- .tabs button{padding:12px 12px;letter-spacing:.1em}
- .hours{display:none}
-}
-@media(prefers-reduced-motion:no-preference){.panel{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(min-width:601px){.en{font-size:24.3px}.ko{font-size:21px}.price{font-size:22.5px}.desc{font-size:18px}.tabs button{font-size:18px}}
+@media(max-width:360px){.tabs button{font-size:15px;letter-spacing:.03em}.en{font-size:19.8px}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:in .3s ease-out}@keyframes in{from{opacity:0}}}
 </style>
 </head>
 <body>
 <main class="sheet">
  <header>
-  <div class="mark">Schwabing</div>
-  <div class="sub">슈바빙 · Menu</div>
+  <h1 class="mark">Schwabing</h1>
  </header>
  <nav aria-label="메뉴 구분">
   <div class="tabs" role="tablist">
-   <button role="tab" id="t-lunch" aria-controls="lunch">LUNCH</button>
-   <button role="tab" id="t-dinner" aria-controls="dinner">DINNER</button>
-   <button role="tab" id="t-drinks" aria-controls="drinks">DRINKS</button>
+   <button role="tab" id="t-lunch" aria-controls="lunch">LUNCH<small>점심</small></button>
+   <button role="tab" id="t-dinner" aria-controls="dinner">DINNER<small>저녁</small></button>
+   <button role="tab" id="t-dishes" aria-controls="dishes">DISHES<small>요리</small></button>
+   <button role="tab" id="t-drinks" aria-controls="drinks">DRINKS<small>음료</small></button>
   </div>
  </nav>
  <div id="lunch" class="panel" role="tabpanel" aria-labelledby="t-lunch"></div>
  <div id="dinner" class="panel" role="tabpanel" aria-labelledby="t-dinner" hidden></div>
+ <div id="dishes" class="panel" role="tabpanel" aria-labelledby="t-dishes" hidden></div>
  <div id="drinks" class="panel" role="tabpanel" aria-labelledby="t-drinks" hidden></div>
- <footer><p>가격 단위: 천 원</p></footer>
+ <footer><p>가격 단위: 천 원 (예: 12 = 12,000원)</p></footer>
 </main>
 <script>
 {
@@ -122,6 +116,25 @@ lunch:[
   ['Shrimp cream risotto','새우 크림 리조또','신선한 채소와 새우를 곁들인 리조또|'+ROSE,14]]},
  {t:'Dessert',items:[
   ['Vanilla ice cream','바닐라 아이스크림','',4.5]]}
+],
+dishes:[
+ {t:'Dishes',items:[
+  ['Potato','포테이토','',15],
+  ['Grilled dried young pollack','노가리 구이','반건조 노가리를 석쇠에 구워 촉촉하고 고소한 안주',22],
+  ['Mixed cheese','믹스 치즈','에멘탈, 체다치즈, 브리치즈, 스모크치즈, 크림치즈와 비스킷',22],
+  ['Beef tendon salad','스지 무침','',23],
+  ['Gambas','감바스','새우와 마늘을 활용한 스페인 요리',25],
+  ['Fried shrimp','새우튀김','',25],
+  ['Braised beef tendon','스지','',25],
+  ['Spicy stir-fried pork cartilage','오돌뼈','매콤달달 늑연골 볶음 요리',25,'SPICY'],
+  ['Spicy chicken feet','닭발','매콤한 닭발 볶음 요리',25,'SPICY'],
+  ['Calamari','오징어 토마토 볶음','식감 좋은 오징어와 신선한 채소를 토마토 소스에 볶아낸 요리',30],
+  ['Beef short rib patties','소갈비살 떡갈비','100% 소갈비살로 만든 떡갈비',35],
+  ['Fish cake stew','어묵 전골','꽃게와 매콤한 고추로 육수를 낸 국물에 어묵, 홍합, 채소의 전골 요리',40],
+  ['Grilled pork belly','삼겹살 구이','',50],
+  ['Schwabing bossam','슈바빙 보쌈','고기 + 굴',50],
+  ['^Grilled LA galbi','LA 석갈비','',58],
+  ['Chopsteak','찹스테이크','신선한 야채와 육즙 가득한 소고기 요리',59]]}
 ],
 drinks:[
  {t:'Drinks',items:[
@@ -170,23 +183,14 @@ dinner:[
   {g:'Cream'},
   ['Carbonara pasta','까르보나라','베이컨과 계란 노른자로 고소한 풍미의 파스타|'+ROSE,19],
   ['Beef Brisket Rose Pasta','차돌 로제 파스타','부드러운 로제 소스에 차돌박이를 듬뿍 올린 파스타',21],
-  ['Pane pasta','빠네 파스타','속을 판 빵 안에 고소한 크림을 곁들인 파스타',22]]},
- {t:'Side Dish',items:[
-  ['Grilled dried young pollack','노가리 구이','반건조 노가리를 석쇠에 구워 촉촉하고 고소한 안주',21],
-  ['Mixed cheese','믹스 치즈','에멘탈, 체다치즈, 브리치즈, 스모크치즈, 크림치즈와 비스킷',22],
-  ['Gambas','감바스','새우와 마늘을 활용한 스페인 요리',25],
-  ['Spicy stir-fried cartilage or chicken feet','오돌뼈 or 닭발','매콤달달 늑연골 볶음 요리와 닭발볶음 요리 중 택 1',25,'SPICY'],
-  ['Calamari','깔라마리','식감 좋은 오징어와 신선한 채소를 토마토 소스에 볶아낸 요리',30],
-  ['Schwabing platter','슈바빙 플래터','버팔로 치킨, 구운 소시지, 감자튀김을 한 번에 즐길 수 있는 요리',35],
-  ['Fish cake stew','어묵 전골','꽃게와 매콤한 고추로 육수를 낸 국물에 어묵, 홍합, 채소의 전골 요리',40],
-  ['Chopsteak','찹스테이크','신선한 야채와 육즙 가득한 소고기 요리',59],
-  ['Beef Tataki','살치살 타다끼','베이비 채소, 유자드레싱을 곁들여 소고기 육즙과 완벽한 조화',55]]}
+  ['Pane pasta','빠네 파스타','속을 판 빵 안에 고소한 크림을 곁들인 파스타',22]]}
 ]};
 const won=n=>String(n);
 const sc=t=>{if(t[0]=='^')return t.slice(1);const l=t.toLowerCase().replace(/\b([a-z])\b/g,m=>m.toUpperCase());return l.charAt(0).toUpperCase()+l.slice(1)};
 const item=([en,ko,d,p,tag])=>{
  const [desc,opt]=d.split('|');
- return `<div class="item"><span class="tag">${tag||''}</span><span class="name"><span class="en">${sc(en)}</span>${ko?`<span class="ko">${ko}</span>`:''}</span><span class="price">${won(p)}</span>${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}</div>`;
+ const t=tag?`<span class="tag">${tag==='SPICY'?'매운맛':tag}</span>`:'';
+ return `<div class="item"><div class="line"><span class="en">${sc(en)}</span><span class="dots" aria-hidden="true"></span><span class="price">${won(p)}</span></div>${ko||t?`<div class="ko">${ko}${t}</div>`:''}${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}</div>`;
 };
 for(const k in M){
  document.getElementById(k).innerHTML=M[k].map((s,i)=>`<section><h2 class="ttl">${s.t}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${s.items.map(x=>x.g?`<h3 class="grp">${x.g}</h3>`:item(x)).join('')}</section>`).join('');
