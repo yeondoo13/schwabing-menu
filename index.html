@@ -61,8 +61,8 @@ footer p{grid-column:2;margin:0;border-top:1px solid var(--rule);padding-top:16p
  .no,.ttl{font-size:29.2px}
  body{font-size:13px;letter-spacing:.04em}
  .ko{display:block;margin:2px 0 0}
- .tabs{gap:2px;margin-left:-12px}
- .tabs button{padding:12px 12px;letter-spacing:.1em}
+ .tabs{grid-column:1/-1;gap:0;margin:0 -10px;justify-content:space-between}
+ .tabs button{padding:12px 10px;font-size:15px;letter-spacing:.08em}
  .hours{display:none}
 }
 @media(prefers-reduced-motion:no-preference){.panel{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -78,11 +78,13 @@ footer p{grid-column:2;margin:0;border-top:1px solid var(--rule);padding-top:16p
   <div class="tabs" role="tablist">
    <button role="tab" id="t-lunch" aria-controls="lunch">LUNCH</button>
    <button role="tab" id="t-dinner" aria-controls="dinner">DINNER</button>
+   <button role="tab" id="t-dishes" aria-controls="dishes">DISHES</button>
    <button role="tab" id="t-drinks" aria-controls="drinks">DRINKS</button>
   </div>
  </nav>
  <div id="lunch" class="panel" role="tabpanel" aria-labelledby="t-lunch"></div>
  <div id="dinner" class="panel" role="tabpanel" aria-labelledby="t-dinner" hidden></div>
+ <div id="dishes" class="panel" role="tabpanel" aria-labelledby="t-dishes" hidden></div>
  <div id="drinks" class="panel" role="tabpanel" aria-labelledby="t-drinks" hidden></div>
  <footer><p>가격 단위: 천 원</p></footer>
 </main>
@@ -122,6 +124,25 @@ lunch:[
   ['Shrimp cream risotto','새우 크림 리조또','신선한 채소와 새우를 곁들인 리조또|'+ROSE,14]]},
  {t:'Dessert',items:[
   ['Vanilla ice cream','바닐라 아이스크림','',4.5]]}
+],
+dishes:[
+ {t:'Dishes',items:[
+  ['Potato','포테이토','',15],
+  ['Grilled dried young pollack','노가리 구이','반건조 노가리를 석쇠에 구워 촉촉하고 고소한 안주',22],
+  ['Mixed cheese','믹스 치즈','에멘탈, 체다치즈, 브리치즈, 스모크치즈, 크림치즈와 비스킷',22],
+  ['Beef tendon salad','스지 무침','',23],
+  ['Gambas','감바스','새우와 마늘을 활용한 스페인 요리',25],
+  ['Fried shrimp','새우튀김','',25],
+  ['Braised beef tendon','스지','',25],
+  ['Spicy stir-fried pork cartilage','오돌뼈','매콤달달 늑연골 볶음 요리',25,'SPICY'],
+  ['Spicy chicken feet','닭발','매콤한 닭발 볶음 요리',25,'SPICY'],
+  ['Calamari','오징어 토마토 볶음','식감 좋은 오징어와 신선한 채소를 토마토 소스에 볶아낸 요리',30],
+  ['Beef short rib patties','소갈비살 떡갈비','100% 소갈비살로 만든 떡갈비',35],
+  ['Fish cake stew','어묵 전골','꽃게와 매콤한 고추로 육수를 낸 국물에 어묵, 홍합, 채소의 전골 요리',40],
+  ['Grilled pork belly','삼겹살 구이','',50],
+  ['Schwabing bossam','슈바빙 보쌈','고기 + 굴',50],
+  ['^Grilled LA galbi','LA 석갈비','',58],
+  ['Chopsteak','찹스테이크','신선한 야채와 육즙 가득한 소고기 요리',59]]}
 ],
 drinks:[
  {t:'Drinks',items:[
@@ -170,17 +191,7 @@ dinner:[
   {g:'Cream'},
   ['Carbonara pasta','까르보나라','베이컨과 계란 노른자로 고소한 풍미의 파스타|'+ROSE,19],
   ['Beef Brisket Rose Pasta','차돌 로제 파스타','부드러운 로제 소스에 차돌박이를 듬뿍 올린 파스타',21],
-  ['Pane pasta','빠네 파스타','속을 판 빵 안에 고소한 크림을 곁들인 파스타',22]]},
- {t:'Side Dish',items:[
-  ['Grilled dried young pollack','노가리 구이','반건조 노가리를 석쇠에 구워 촉촉하고 고소한 안주',21],
-  ['Mixed cheese','믹스 치즈','에멘탈, 체다치즈, 브리치즈, 스모크치즈, 크림치즈와 비스킷',22],
-  ['Gambas','감바스','새우와 마늘을 활용한 스페인 요리',25],
-  ['Spicy stir-fried cartilage or chicken feet','오돌뼈 or 닭발','매콤달달 늑연골 볶음 요리와 닭발볶음 요리 중 택 1',25,'SPICY'],
-  ['Calamari','깔라마리','식감 좋은 오징어와 신선한 채소를 토마토 소스에 볶아낸 요리',30],
-  ['Schwabing platter','슈바빙 플래터','버팔로 치킨, 구운 소시지, 감자튀김을 한 번에 즐길 수 있는 요리',35],
-  ['Fish cake stew','어묵 전골','꽃게와 매콤한 고추로 육수를 낸 국물에 어묵, 홍합, 채소의 전골 요리',40],
-  ['Chopsteak','찹스테이크','신선한 야채와 육즙 가득한 소고기 요리',59],
-  ['Beef Tataki','살치살 타다끼','베이비 채소, 유자드레싱을 곁들여 소고기 육즙과 완벽한 조화',55]]}
+  ['Pane pasta','빠네 파스타','속을 판 빵 안에 고소한 크림을 곁들인 파스타',22]]}
 ]};
 const won=n=>String(n);
 const sc=t=>{if(t[0]=='^')return t.slice(1);const l=t.toLowerCase().replace(/\b([a-z])\b/g,m=>m.toUpperCase());return l.charAt(0).toUpperCase()+l.slice(1)};
