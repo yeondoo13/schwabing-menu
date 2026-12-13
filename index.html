@@ -10,7 +10,7 @@
 <style>
 /* VOICE  classic osteria card, calm and generous; easy for older guests to read
    IDEA   a printed carte on ivory stock: centred titles, dotted leaders from dish and price
-   COLOUR  ivory paper, near-black ink, one dark brick-brown accent; night = warm charcoal, ivory ink
+   COLOUR  ivory paper, near-black ink, charcoal accent, red for spicy tags and taste dots; night = warm charcoal, ivory ink
    TYPE    Newsreader Bold Italic (opsz 72) for section titles, as written (Title Case),
            Newsreader for English dish names (OFL), Noto Serif KR for Korean dish names, Noto Sans KR 400 for other Korean (OFL),
            Red Hat Display 700 caps for the SCHWABING mark (OFL), default tracking
@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf8f1,#1e1c19);--paper:light-dark(#fbf8f1,#1e1c19);
 --ink:light-dark(#1a1814,#f3efe6);--soft:light-dark(#3f3b33,#d2ccbf);
---accent:light-dark(#6b3423,#dca58c);--line:light-dark(#b9ae98,#5a544a);--dots:light-dark(#8f8676,#7d766a)}
+--accent:light-dark(#3b3733,#e8e2d6);--hot:light-dark(#a4342a,#ec9a8c);--line:light-dark(#b9ae98,#5a544a);--dots:light-dark(#8f8676,#7d766a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
@@ -47,15 +47,15 @@ section{margin-top:clamp(52px,9vw,76px)}
 .dots{flex:1 1 16px;min-width:16px}
 .price{font:500 20.7px/1 "Newsreader",serif;font-variation-settings:"opsz" 72;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:var(--ink)}
 .ko{margin-top:4px;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:20px;line-height:1.4;color:var(--ink)}
-.tag{display:inline-block;font-family:"Noto Sans KR",sans-serif;margin-left:8px;padding:1px 7px 2px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:14px;line-height:1.4;vertical-align:2px;white-space:nowrap}
+.tag{display:inline-block;font-family:"Noto Sans KR",sans-serif;margin-left:8px;padding:1px 7px 2px;border:1px solid var(--hot);border-radius:3px;color:var(--hot);font-size:14px;line-height:1.4;vertical-align:2px;white-space:nowrap}
 .desc{margin:6px 0 0;color:var(--soft);font-size:17px;line-height:1.65}
 .opt{display:block;margin-top:2px}
 .taste{margin:8px 0 0;color:var(--ink);font-size:17px;line-height:1.65}
 .prof{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;color:var(--soft)}
 .prof span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .prof b{display:inline-flex;gap:3px}
-.prof i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--accent)}
-.prof i.on{background:var(--accent)}
+.prof i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--hot)}
+.prof i.on{background:var(--hot)}
 footer{margin-top:72px;text-align:center;color:var(--soft);font-size:16px}
 footer p{margin:0;padding-top:20px;border-top:1px solid var(--line)}
 footer p+p{border:0;padding-top:8px}
