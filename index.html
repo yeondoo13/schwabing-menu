@@ -37,7 +37,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--paper);margin:0 0 8px;borde
 .tabs button[aria-selected=true]::after{transform:scaleX(1)}
 .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:4px}
 section{margin-top:clamp(52px,9vw,76px)}
-.ttl{margin:0;text-align:center;font:italic 700 clamp(28.8px,7.2vw,40px)/1.1 "Newsreader",serif;font-variation-settings:"opsz" 72;letter-spacing:0;color:var(--accent)}
+.ttl{margin:0;text-align:center;font:italic 700 clamp(25.9px,6.48vw,36px)/1.1 "Newsreader",serif;font-variation-settings:"opsz" 72;letter-spacing:0;color:var(--accent)}
 .ttl::after{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:16px auto 0}
 .note{margin:14px auto 0;text-align:center;color:var(--soft);font-size:16px;line-height:1.6}
 .grp{margin:40px 0 0;display:flex;align-items:center;gap:14px;font:italic 400 22px/1 "Newsreader",serif;color:var(--accent)}
@@ -52,6 +52,12 @@ section{margin-top:clamp(52px,9vw,76px)}
 .tag{display:inline-block;font-family:"Noto Sans KR",sans-serif;margin-left:8px;padding:1px 7px 2px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:14px;line-height:1.4;vertical-align:2px;white-space:nowrap}
 .desc{margin:6px 0 0;color:var(--soft);font-size:17px;line-height:1.65}
 .opt{display:block;margin-top:2px}
+.taste{margin:8px 0 0;color:var(--ink);font-size:17px;line-height:1.65}
+.prof{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;color:var(--soft)}
+.prof span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.prof b{display:inline-flex;gap:3px}
+.prof i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--accent)}
+.prof i.on{background:var(--accent)}
 footer{margin-top:72px;text-align:center;color:var(--soft);font-size:16px}
 footer p{margin:0;padding-top:20px;border-top:1px solid var(--line)}
 footer p+p{border:0;padding-top:8px}
@@ -140,26 +146,26 @@ dishes:[
   ['Chopsteak','찹스테이크','신선한 야채와 육즙 가득한 소고기 요리',59]]}
 ],
 wine:[
- {t:'Sparkling',note:'*병 가격입니다.',items:[
-  ['^Moët & Chandon','모엣 샹동','샴페인 · 임페리얼 브뤼',130],
-  ['^Monistrol Cava Brut','모니스트롤 까바 브뤼','스페인 · 까바 · 2022',''] ]},
+ {t:'Sparkling',note:'*병 가격입니다. 당도·산미·바디는 5단계입니다.',items:[
+  ['^Moët & Chandon Impérial Brut','모엣 샹동 임페리얼 브뤼','프랑스 샹파뉴 · 750ml · 12%',130,'','청사과와 흰 복숭아, 시트러스 향에 브리오슈와 견과의 고소함이 더해지며, 섬세한 기포와 우아한 산미가 매력적.',[1,3,3]],
+  ['^Monistrol Cava Brut','모니스트롤 까바 브뤼','스페인 · 빈티지 2022 · 750ml · 11.5%','','','청사과와 레몬 향에 숙성에서 오는 브리오슈 향이 더해지며, 고운 기포와 산뜻한 산미가 매력적.',[1,4,2]] ]},
  {t:'Rosé',items:[
-  ['^DAOU Discovery Rosé','다우 디스커버리 로제','파소 로블스 · 그르나슈',65] ]},
+  ['^DAOU Discovery Rosé','다우 디스커버리 로제','캘리포니아 파소 로블스 · 13.5%',65,'','딸기와 수박, 복숭아 향에 은은한 꽃향기가 더해지며, 상큼한 산미와 깔끔한 끝맛이 매력적.',[1,3,2]] ]},
  {t:'White',items:[
-  ['^Lacheteau Vouvray','라셰또 부브레','루아르 · 슈냉 블랑',70],
-  ['^Sileni Sauvignon Blanc','실레니 소비뇽 블랑','뉴질랜드 말버러 · 소비뇽 블랑',68],
-  ['^Grant Burge Benchmark Chardonnay','그랜트 버지 벤치마크 샤도네이','호주 · 샤도네이',''],
-  ['^Bread & Butter Chardonnay','브레드 앤 버터 샤도네이','캘리포니아 · 샤도네이',79] ]},
+  ['^Lacheteau Vouvray','라셰또 부브레','프랑스 루아르 · 슈냉 블랑 · 750ml',70,'','배와 모과, 꿀 향에 은은한 꽃향기가 더해지며, 생기 있는 산미와 부드러운 질감이 매력적.',[2,4,3]],
+  ['^Sileni Sauvignon Blanc','실레니 소비뇽 블랑','뉴질랜드 말버러 · 750ml · 12.5%',68,'','패션프루트와 자몽, 라임 향에 풋풋한 허브 향이 더해지며, 생기 있는 산미와 깔끔한 끝맛이 매력적.',[1,4,2]],
+  ['^Grant Burge Benchmark Chardonnay','그랜트 버지 벤치마크 샤도네이','호주 사우스 오스트레일리아 · 750ml · 13%','','','복숭아와 멜론, 시트러스 향에 살짝 고소한 견과 뉘앙스가 더해지며, 깔끔한 산미와 부드러운 질감이 매력적.',[1,3,3]],
+  ['^Bread & Butter Chardonnay','브레드 앤 버터 샤도네이','미국 캘리포니아 · 750ml · 13.5%',79,'','잘 익은 사과와 바닐라, 구운 빵 향에 오크의 고소함이 더해지며, 부드러운 질감과 둥근 산미가 매력적.',[1,2,4]] ]},
  {t:'Red',items:[
-  ['^Ramsay Pinot Noir','램지 피노 누아','캘리포니아 · 피노 누아',70],
-  ['^DAOU Pessimist','다우 페시미스트','파소 로블스 · 쁘띠 시라 블렌드',63],
-  ['^DAOU Discovery Cabernet Sauvignon','다우 디스커버리 카베르네 소비뇽','파소 로블스 · 카베르네 소비뇽',65],
-  ['^DAOU Bodyguard','다우 보디가드','파소 로블스 · 쁘띠 베르도 블렌드',90],
-  ['^DAOU Reserve Cabernet Sauvignon','다우 리저브 카베르네 소비뇽','파소 로블스 · 카베르네 소비뇽',130],
-  ['^DAOU Estate Cabernet Sauvignon','다우 에스테이트 카베르네 소비뇽','파소 로블스 · 카베르네 소비뇽',220],
-  ['^Aleksander Reserve','알렉산더 리저브','파소 로블스 · 보르도 블렌드',310],
-  ['^DAOU Soul of a Lion','다우 소울 오브 어 라이언','파소 로블스 · 카베르네 소비뇽',310],
-  ['^DAOU Patrimony','다우 패트리모니','파소 로블스 · 카베르네 소비뇽',770] ]}
+  ['^Ramsay Pinot Noir','램지 피노 누아','미국 캘리포니아 · 750ml · 13.5%',70,'','체리와 라즈베리의 붉은 과실 향에 은은한 스파이스가 더해지며, 부드러운 탄닌과 균형 잡힌 산미가 매력적.',[1,3,3]],
+  ['^DAOU Pessimist','다우 페시미스트','파소 로블스 · 레드 블렌드 · 750ml · 15%',63,'','블랙베리와 자두, 감초 향에 후추와 스모키한 오크가 더해지며, 농익은 과실감과 부드러운 탄닌이 매력적.',[2,3,5]],
+  ['^DAOU Discovery Cabernet Sauvignon','다우 디스커버리 카베르네 소비뇽','파소 로블스 · 750ml · 14.5%',65,'','블랙체리와 카시스, 모카 향에 바닐라 향이 더해지며, 둥근 탄닌과 부드러운 질감이 매력적.',[1,3,4]],
+  ['^DAOU Bodyguard','다우 보디가드','파소 로블스 · 레드 블렌드 · 750ml · 14.5%',90,'','블랙베리와 블루베리, 다크초콜릿 향에 은은한 스파이스가 더해지며, 풍성한 과실감과 부드러운 탄닌이 매력적.',[1,3,5]],
+  ['^DAOU Reserve Cabernet Sauvignon','다우 리저브 카베르네 소비뇽','파소 로블스 · 750ml · 14.5%',130,'','블랙커런트와 블랙베리, 다크초콜릿 향에 바닐라와 토스트 향이 더해지며, 매끄러운 탄닌과 균형 잡힌 산미가 매력적.',[1,3,4]],
+  ['^DAOU Estate Cabernet Sauvignon','다우 에스테이트 카베르네 소비뇽','파소 로블스 · 750ml · 15%',220,'','블랙체리와 블루베리, 모카 향에 은은한 오크 향이 더해지며, 벨벳 같은 탄닌과 묵직한 질감이 매력적.',[1,3,5]],
+  ['^Aleksander Reserve','알렉산더 리저브','파소 로블스 · 보르도 블렌드 · 750ml',310,'','블랙베리와 자두, 카카오 향에 바닐라와 허브 향이 더해지며, 부드러운 탄닌과 균형 잡힌 산미가 매력적.',[1,3,4]],
+  ['^DAOU Soul of a Lion','다우 소울 오브 어 라이언','파소 로블스 · 카베르네 소비뇽 · 750ml · 15%',310,'','블랙베리와 카시스, 에스프레소 향에 스파이스와 흑연 뉘앙스가 더해지며, 촘촘한 탄닌과 깊은 여운이 매력적.',[1,3,5]],
+  ['^DAOU Patrimony','다우 패트리모니','파소 로블스 · 플래그십 레드 · 750ml · 15%',770,'','블랙커런트와 블랙체리, 다크초콜릿 향에 삼나무와 그윽한 오크가 더해지며, 실키한 탄닌과 긴 여운이 매력적.',[1,3,5]] ]}
 ],
 drinks:[
  {t:'Drinks',items:[
@@ -212,10 +218,12 @@ dinner:[
 ]};
 const won=n=>String(n);
 const sc=t=>{if(t[0]=='^')return t.slice(1);const l=t.toLowerCase().replace(/\b([a-z])\b/g,m=>m.toUpperCase());return l.charAt(0).toUpperCase()+l.slice(1)};
-const item=([en,ko,d,p,tag])=>{
+const dots=n=>'<i class="on"></i>'.repeat(n)+'<i></i>'.repeat(5-n);
+const prof=v=>v?`<div class="prof">${['당도','산미','바디'].map((l,i)=>`<span aria-label="${l} ${v[i]}/5">${l} <b aria-hidden="true">${dots(v[i])}</b></span>`).join('')}</div>`:'';
+const item=([en,ko,d,p,tag,taste,v])=>{
  const [desc,opt]=d.split('|');
  const t=tag?`<span class="tag">${tag==='SPICY'?'매운맛':tag}</span>`:'';
- return `<div class="item"><div class="line"><span class="en">${sc(en)}</span><span class="dots" aria-hidden="true"></span><span class="price">${won(p)}</span></div>${ko||t?`<div class="ko">${ko}${t}</div>`:''}${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}</div>`;
+ return `<div class="item"><div class="line"><span class="en">${sc(en)}</span><span class="dots" aria-hidden="true"></span><span class="price">${won(p)}</span></div>${ko||t?`<div class="ko">${ko}${t}</div>`:''}${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}${taste?`<p class="taste">${taste}</p>`:''}${prof(v)}</div>`;
 };
 for(const k in M){
  document.getElementById(k).innerHTML=M[k].map((s,i)=>`<section><h2 class="ttl">${s.t}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${s.items.map(x=>x.g?`<h3 class="grp">${x.g}</h3>`:item(x)).join('')}</section>`).join('');
