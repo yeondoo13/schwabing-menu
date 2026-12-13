@@ -17,7 +17,7 @@
    ACCESS  body text ≥16px, Korean names 19px+, contrast ≥ 7:1 for text, tabs ≥ 56px tall */
 @font-face{font-family:"Sprat";src:url("fonts/Sprat-CondensedMedium.woff2") format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:light dark;
---bg:light-dark(#e9e4d8,#141311);--paper:light-dark(#fbf8f1,#1e1c19);
+--bg:light-dark(#fbf8f1,#1e1c19);--paper:light-dark(#fbf8f1,#1e1c19);
 --ink:light-dark(#1a1814,#f3efe6);--soft:light-dark(#3f3b33,#d2ccbf);
 --accent:light-dark(#6b1e24,#e2a9a0);--line:light-dark(#b9ae98,#5a544a);--dots:light-dark(#8f8676,#7d766a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -25,7 +25,7 @@
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 .sheet{max-width:720px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(40px,7vw,72px) clamp(20px,7vw,64px) 72px;position:relative}
-@media(min-width:721px){.sheet{margin:32px auto;min-height:auto;outline:1px solid var(--line);outline-offset:-14px;box-shadow:inset 0 0 0 18px var(--paper),inset 0 0 0 19px var(--line)}}
+
 header{text-align:center;margin-bottom:36px}
 .mark{margin:0;font:700 clamp(30px,7.4vw,42px)/1 "Red Hat Display",sans-serif;text-transform:uppercase;color:var(--ink)}
 nav{position:sticky;top:0;z-index:5;background:var(--paper);margin:0 0 8px;border-bottom:1px solid var(--line)}
