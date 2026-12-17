@@ -10,54 +10,59 @@
 <style>
 /* VOICE  classic osteria card, calm and generous; easy for older guests to read
    IDEA   a printed carte on ivory stock: centred titles, dotted leaders from dish and price
-   COLOUR  ivory paper, near-black ink, one deep wine accent; night = warm charcoal, ivory ink
+   COLOUR  ivory paper, near-black ink, charcoal accent, red for spicy tags and taste dots; night = warm charcoal, ivory ink
    TYPE    Newsreader Bold Italic (opsz 72) for section titles, as written (Title Case),
            Newsreader for English dish names (OFL), Noto Serif KR for Korean dish names, Noto Sans KR 400 for other Korean (OFL),
            Red Hat Display 700 caps for the SCHWABING mark (OFL), default tracking
    ACCESS  body text ≥16px, Korean names 19px+, contrast ≥ 7:1 for text, tabs ≥ 56px tall */
 @font-face{font-family:"Sprat";src:url("fonts/Sprat-CondensedMedium.woff2") format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:light dark;
---bg:light-dark(#e9e4d8,#141311);--paper:light-dark(#fbf8f1,#1e1c19);
+--bg:light-dark(#fbf8f1,#1e1c19);--paper:light-dark(#fbf8f1,#1e1c19);
 --ink:light-dark(#1a1814,#f3efe6);--soft:light-dark(#3f3b33,#d2ccbf);
---accent:light-dark(#6b1e24,#e2a9a0);--line:light-dark(#b9ae98,#5a544a);--dots:light-dark(#8f8676,#7d766a)}
+--accent:light-dark(#3b3733,#e8e2d6);--hot:light-dark(#a4342a,#ec9a8c);--line:light-dark(#b9ae98,#5a544a);--dots:light-dark(#8f8676,#7d766a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 .sheet{max-width:720px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(40px,7vw,72px) clamp(20px,7vw,64px) 72px;position:relative}
-@media(min-width:721px){.sheet{margin:32px auto;min-height:auto;outline:1px solid var(--line);outline-offset:-14px;box-shadow:inset 0 0 0 18px var(--paper),inset 0 0 0 19px var(--line)}}
+
 header{text-align:center;margin-bottom:36px}
 .mark{margin:0;font:700 clamp(30px,7.4vw,42px)/1 "Red Hat Display",sans-serif;text-transform:uppercase;color:var(--ink)}
 nav{position:sticky;top:0;z-index:5;background:var(--paper);margin:0 0 8px;border-bottom:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
-.tabs button{appearance:none;background:none;border:0;position:relative;min-height:64px;padding:12px 2px 14px;font:500 17px/1.1 "Red Hat Display",sans-serif;letter-spacing:.08em;color:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:color .2s}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{white-space:nowrap;appearance:none;background:none;border:0;position:relative;min-height:64px;padding:12px 2px 14px;font:500 17px/1.1 "Red Hat Display",sans-serif;letter-spacing:.08em;color:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:color .2s}
 .tabs button small{font:400 14px/1 "Noto Sans KR",sans-serif;letter-spacing:0}
 .tabs button::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s ease}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:700}
 .tabs button[aria-selected=true]::after{transform:scaleX(1)}
 .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:4px}
 section{margin-top:clamp(52px,9vw,76px)}
-.ttl{margin:0;text-align:center;font:italic 700 clamp(28.8px,7.2vw,40px)/1.1 "Newsreader",serif;font-variation-settings:"opsz" 72;letter-spacing:0;color:var(--accent)}
-.ttl::after{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:16px auto 0}
-.note{margin:14px auto 0;text-align:center;color:var(--soft);font-size:16px;line-height:1.6}
-.grp{margin:40px 0 0;display:flex;align-items:center;gap:14px;font:italic 400 22px/1 "Newsreader",serif;color:var(--accent)}
-.grp::after{content:"";flex:1;height:1px;background:var(--line)}
-.item{margin-top:30px}
+.ttl{margin:0;text-align:left;font:italic 700 clamp(25.9px,6.48vw,36px)/1.1 "Newsreader",serif;font-variation-settings:"opsz" 72;letter-spacing:0;color:var(--accent)}
+.note{margin:14px 0 0 14px;text-align:left;color:var(--soft);font-size:16px;line-height:1.6}
+.grp{margin:40px 0 0;padding-left:14px;display:flex;align-items:center;gap:14px;font:italic 400 22px/1 "Newsreader",serif;color:var(--accent)}
+.item{margin-top:30px;padding-left:14px}
 .ttl+.item,.note+.item{margin-top:32px}
 .line{display:flex;align-items:baseline;gap:10px}
 .en{font:500 21.6px/1.25 "Newsreader",serif;font-variation-settings:"opsz" 72;color:var(--ink)}
 .dots{flex:1 1 16px;min-width:16px}
 .price{font:500 20.7px/1 "Newsreader",serif;font-variation-settings:"opsz" 72;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:var(--ink)}
 .ko{margin-top:4px;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:20px;line-height:1.4;color:var(--ink)}
-.tag{display:inline-block;font-family:"Noto Sans KR",sans-serif;margin-left:8px;padding:1px 7px 2px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:14px;line-height:1.4;vertical-align:2px;white-space:nowrap}
+.tag{display:inline-block;font-family:"Noto Sans KR",sans-serif;margin-left:8px;padding:1px 7px 2px;border:1px solid var(--hot);border-radius:3px;color:var(--hot);font-size:14px;line-height:1.4;vertical-align:2px;white-space:nowrap}
 .desc{margin:6px 0 0;color:var(--soft);font-size:17px;line-height:1.65}
 .opt{display:block;margin-top:2px}
+.taste{margin:8px 0 0;color:var(--ink);font-size:17px;line-height:1.65}
+.prof{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;color:var(--soft)}
+.prof span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.prof b{display:inline-flex;gap:3px}
+.prof i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--hot)}
+.prof i.on{background:var(--hot)}
 footer{margin-top:72px;text-align:center;color:var(--soft);font-size:16px}
 footer p{margin:0;padding-top:20px;border-top:1px solid var(--line)}
 footer p+p{border:0;padding-top:8px}
 [hidden]{display:none!important}
 @media(min-width:601px){.en{font-size:24.3px}.ko{font-size:21px}.price{font-size:22.5px}.desc{font-size:18px}.tabs button{font-size:18px}}
-@media(max-width:360px){.tabs button{font-size:15px;letter-spacing:.03em}.en{font-size:19.8px}}
+@media(max-width:600px){.tabs button{font-size:15px;letter-spacing:.02em}}
+@media(max-width:360px){.tabs button{font-size:14px;letter-spacing:0}.en{font-size:19.8px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:in .3s ease-out}@keyframes in{from{opacity:0}}}
 </style>
 </head>
@@ -71,12 +76,14 @@ footer p+p{border:0;padding-top:8px}
    <button role="tab" id="t-lunch" aria-controls="lunch">LUNCH<small>점심</small></button>
    <button role="tab" id="t-dinner" aria-controls="dinner">DINNER<small>저녁</small></button>
    <button role="tab" id="t-dishes" aria-controls="dishes">DISHES<small>요리</small></button>
+   <button role="tab" id="t-wine" aria-controls="wine">WINE<small>와인</small></button>
    <button role="tab" id="t-drinks" aria-controls="drinks">DRINKS<small>음료</small></button>
   </div>
  </nav>
  <div id="lunch" class="panel" role="tabpanel" aria-labelledby="t-lunch"></div>
  <div id="dinner" class="panel" role="tabpanel" aria-labelledby="t-dinner" hidden></div>
  <div id="dishes" class="panel" role="tabpanel" aria-labelledby="t-dishes" hidden></div>
+ <div id="wine" class="panel" role="tabpanel" aria-labelledby="t-wine" hidden></div>
  <div id="drinks" class="panel" role="tabpanel" aria-labelledby="t-drinks" hidden></div>
  <footer><p>가격 단위: 천 원 (예: 12 = 12,000원)</p></footer>
 </main>
@@ -113,7 +120,10 @@ lunch:[
   ['Shrimp tomato pasta','새우 토마토 파스타','토마토 소스의 상큼함과 통통한 새우를 곁들인 파스타',13],
   ['Carbonara pasta','까르보나라','베이컨과 계란 노른자로 고소한 풍미의 파스타|'+ROSE,14],
   ['Spicy carbonara pasta','매운 까르보나라','까르보나라 매운 버전|'+ROSE,14],
-  ['Shrimp cream risotto','새우 크림 리조또','신선한 채소와 새우를 곁들인 리조또|'+ROSE,14]]},
+  ['Shanghai pasta','상하이 파스타','해산물과 채소를 강한 불에 볶아 매콤한 중화풍 파스타',19,'SPICY'],
+  ['Shrimp cream risotto','새우 크림 리조또','신선한 채소와 새우를 곁들인 리조또|'+ROSE,14],
+  ['Truffle mushroom risotto','트러플 버섯 리조또','양송이와 새송이 버섯을 볶아 트러플 오일을 첨가한 리조또',22],
+  ['Steak risotto','스테이크 리조또','풍성한 크림에 잘 구워진 스테이크를 얹은 리조또',25]]},
  {t:'Dessert',items:[
   ['Vanilla ice cream','바닐라 아이스크림','',4.5]]}
 ],
@@ -122,19 +132,35 @@ dishes:[
   ['Potato','포테이토','',15],
   ['Grilled dried young pollack','노가리 구이','반건조 노가리를 석쇠에 구워 촉촉하고 고소한 안주',22],
   ['Mixed cheese','믹스 치즈','에멘탈, 체다치즈, 브리치즈, 스모크치즈, 크림치즈와 비스킷',22],
-  ['Beef tendon salad','스지 무침','',23],
   ['Gambas','감바스','새우와 마늘을 활용한 스페인 요리',25],
-  ['Fried shrimp','새우튀김','',25],
   ['Braised beef tendon','스지','',25],
   ['Spicy stir-fried pork cartilage','오돌뼈','매콤달달 늑연골 볶음 요리',25,'SPICY'],
   ['Spicy chicken feet','닭발','매콤한 닭발 볶음 요리',25,'SPICY'],
   ['Calamari','오징어 토마토 볶음','식감 좋은 오징어와 신선한 채소를 토마토 소스에 볶아낸 요리',30],
   ['Beef short rib patties','소갈비살 떡갈비','100% 소갈비살로 만든 떡갈비',35],
   ['Fish cake stew','어묵 전골','꽃게와 매콤한 고추로 육수를 낸 국물에 어묵, 홍합, 채소의 전골 요리',40],
-  ['Grilled pork belly','삼겹살 구이','',50],
-  ['Schwabing bossam','슈바빙 보쌈','고기 + 굴',50],
   ['^Grilled LA galbi','LA 석갈비','',58],
   ['Chopsteak','찹스테이크','신선한 야채와 육즙 가득한 소고기 요리',59]]}
+],
+wine:[
+ {t:'Sparkling',note:'*병 가격입니다. 당도·산미·바디는 5단계입니다.',items:[
+  ['^Moët & Chandon Impérial Brut','모엣 샹동 임페리얼 브뤼','프랑스 샹파뉴 · 750ml · 12%',130,'','청사과와 흰 복숭아, 시트러스 향에 브리오슈와 견과의 고소함이 더해지며, 섬세한 기포와 우아한 산미가 매력적.',[1,3,3]],
+  ['^Monistrol Cava Brut','모니스트롤 까바 브뤼','스페인 · 빈티지 2022 · 750ml · 11.5%',55,'','청사과와 레몬 향에 숙성에서 오는 브리오슈 향이 더해지며, 고운 기포와 산뜻한 산미가 매력적.',[1,4,2]] ]},
+ {t:'White',items:[
+  ['^Lacheteau Vouvray','라셰또 부브레','프랑스 루아르 · 슈냉 블랑 · 750ml',70,'','배와 모과, 꿀 향에 은은한 꽃향기가 더해지며, 생기 있는 산미와 부드러운 질감이 매력적.',[2,4,3]],
+  ['^Sileni Sauvignon Blanc','실레니 소비뇽 블랑','뉴질랜드 말버러 · 750ml · 12.5%',68,'','패션프루트와 자몽, 라임 향에 풋풋한 허브 향이 더해지며, 생기 있는 산미와 깔끔한 끝맛이 매력적.',[1,4,2]],
+  ['^Grant Burge Benchmark Chardonnay','그랜트 버지 벤치마크 샤도네이','호주 사우스 오스트레일리아 · 750ml · 13%',37,'','복숭아와 멜론, 시트러스 향에 살짝 고소한 견과 뉘앙스가 더해지며, 깔끔한 산미와 부드러운 질감이 매력적.',[1,3,3]],
+  ['^Bread & Butter Chardonnay','브레드 앤 버터 샤도네이','미국 캘리포니아 · 750ml · 13.5%',79,'','잘 익은 사과와 바닐라, 구운 빵 향에 오크의 고소함이 더해지며, 부드러운 질감과 둥근 산미가 매력적.',[1,2,4]] ]},
+ {t:'Red',items:[
+  ['^Ramsay Pinot Noir','램지 피노 누아','미국 캘리포니아 · 750ml · 13.5%',70,'','체리와 라즈베리의 붉은 과실 향에 은은한 스파이스가 더해지며, 부드러운 탄닌과 균형 잡힌 산미가 매력적.',[1,3,3]],
+  ['^DAOU Pessimist','다우 페시미스트','파소 로블스 · 레드 블렌드 · 750ml · 15%',63,'','블랙베리와 자두, 감초 향에 후추와 스모키한 오크가 더해지며, 농익은 과실감과 부드러운 탄닌이 매력적.',[2,3,5]],
+  ['^DAOU Discovery Cabernet Sauvignon','다우 디스커버리 카베르네 소비뇽','파소 로블스 · 750ml · 14.5%',65,'','블랙체리와 카시스, 모카 향에 바닐라 향이 더해지며, 둥근 탄닌과 부드러운 질감이 매력적.',[1,3,4]],
+  ['^DAOU Bodyguard','다우 보디가드','파소 로블스 · 레드 블렌드 · 750ml · 14.5%',90,'','블랙베리와 블루베리, 다크초콜릿 향에 은은한 스파이스가 더해지며, 풍성한 과실감과 부드러운 탄닌이 매력적.',[1,3,5]],
+  ['^DAOU Reserve Cabernet Sauvignon','다우 리저브 카베르네 소비뇽','파소 로블스 · 750ml · 14.5%',130,'','블랙커런트와 블랙베리, 다크초콜릿 향에 바닐라와 토스트 향이 더해지며, 매끄러운 탄닌과 균형 잡힌 산미가 매력적.',[1,3,4]],
+  ['^DAOU Estate Cabernet Sauvignon','다우 에스테이트 카베르네 소비뇽','파소 로블스 · 750ml · 15%',220,'','블랙체리와 블루베리, 모카 향에 은은한 오크 향이 더해지며, 벨벳 같은 탄닌과 묵직한 질감이 매력적.',[1,3,5]],
+  ['^Aleksander Reserve','알렉산더 리저브','파소 로블스 · 보르도 블렌드 · 750ml',310,'','블랙베리와 자두, 카카오 향에 바닐라와 허브 향이 더해지며, 부드러운 탄닌과 균형 잡힌 산미가 매력적.',[1,3,4]],
+  ['^DAOU Soul of a Lion','다우 소울 오브 어 라이언','파소 로블스 · 카베르네 소비뇽 · 750ml · 15%',310,'','블랙베리와 카시스, 에스프레소 향에 스파이스와 흑연 뉘앙스가 더해지며, 촘촘한 탄닌과 깊은 여운이 매력적.',[1,3,5]],
+  ['^DAOU Patrimony','다우 패트리모니','파소 로블스 · 플래그십 레드 · 750ml · 15%',770,'','블랙커런트와 블랙체리, 다크초콜릿 향에 삼나무와 그윽한 오크가 더해지며, 실키한 탄닌과 긴 여운이 매력적.',[1,3,5]] ]}
 ],
 drinks:[
  {t:'Drinks',items:[
@@ -144,11 +170,19 @@ drinks:[
   ['Green Tea','녹차','',4],
   ['Rooibos Orange Tea','루이보스 오렌지','',4],
   ['Peppermint Tea','페퍼민트','',4],
-  ['Lemonade','레몬에이드','',6],
-  ['Grapefruit Ade','자몽에이드','',6]]},
- {t:'House Wine',note:'*글라스 가격입니다.',items:[
-  ['^Lacheteau Vouvray','라셰또 부브레','화이트 · 루아르 · 슈냉 블랑',15],
-  ['^Ramsay Pinot Noir','램지 피노 누아','레드 · 캘리포니아 · 피노 누아',12]]}
+  ['Lemonade','레몬에이드','',6.5],
+  ['Grapefruit Ade','자몽에이드','',6.5]]},
+ {t:'Beer',note:'*점심 7 / 저녁 10',items:[
+  ['^Kirin Draft','기린 생맥주','','7 / 10'],
+  ['^Stella Artois','스텔라 아르투아','','7 / 10']]},
+ {t:'Won Soju',items:[
+  ['^Won Soju Highball','원소주 하이볼','',6],
+  ['^Won Soju Spirit','원소주 스피릿','375ml · 20%',30],
+  ['^Won Soju Original','원소주 오리지널','375ml · 22%',33],
+  ['^Won Soju Classic','원소주 클래식','375ml · 28%',45]]},
+ {t:'House Wine',note:'*글라스 가격입니다. 점심 10 / 저녁 15',items:[
+  ['^Lacheteau Vouvray','라셰또 부브레','화이트 · 루아르 · 슈냉 블랑','10 / 15'],
+  ['^Ramsay Pinot Noir','램지 피노 누아','레드 · 캘리포니아 · 피노 누아','10 / 15']]}
 ],
 dinner:[
  {t:'Salad',items:[
@@ -187,11 +221,14 @@ dinner:[
 ]};
 const won=n=>String(n);
 const sc=t=>{if(t[0]=='^')return t.slice(1);const l=t.toLowerCase().replace(/\b([a-z])\b/g,m=>m.toUpperCase());return l.charAt(0).toUpperCase()+l.slice(1)};
-const item=([en,ko,d,p,tag])=>{
+const dots=n=>'<i class="on"></i>'.repeat(n)+'<i></i>'.repeat(5-n);
+const prof=v=>v?`<div class="prof">${['당도','산미','바디'].map((l,i)=>`<span aria-label="${l} ${v[i]}/5">${l} <b aria-hidden="true">${dots(v[i])}</b></span>`).join('')}</div>`:'';
+const item=([en,ko,d,p,tag,taste,v])=>{
  const [desc,opt]=d.split('|');
  const t=tag?`<span class="tag">${tag==='SPICY'?'매운맛':tag}</span>`:'';
- return `<div class="item"><div class="line"><span class="en">${sc(en)}</span><span class="dots" aria-hidden="true"></span><span class="price">${won(p)}</span></div>${ko||t?`<div class="ko">${ko}${t}</div>`:''}${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}</div>`;
+ return `<div class="item"><div class="line"><span class="en">${sc(en)}</span><span class="dots" aria-hidden="true"></span><span class="price">${won(p)}</span></div>${ko||t?`<div class="ko">${ko}${t}</div>`:''}${desc?`<p class="desc">${desc}${opt?`<span class="opt">${opt}</span>`:''}</p>`:''}${taste?`<p class="taste">${taste}</p>`:''}${prof(v)}</div>`;
 };
+for(const s of M.wine)s.items.sort((x,y)=>x[3]-y[3]);
 for(const k in M){
  document.getElementById(k).innerHTML=M[k].map((s,i)=>`<section><h2 class="ttl">${s.t}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${s.items.map(x=>x.g?`<h3 class="grp">${x.g}</h3>`:item(x)).join('')}</section>`).join('');
 }
